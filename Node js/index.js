@@ -1742,7 +1742,7 @@ app.post('/admin/register', async (req, res) => {
         const { name, email, password, role, secretKey } = req.body
 
         // Validate secret key
-        const ADMIN_SECRET_KEY = 'SPRING_MEDICAL_ADMIN_2025' // Static secret key
+        const ADMIN_SECRET_KEY = 'spring' // Static secret key
         
         if (!secretKey || secretKey !== ADMIN_SECRET_KEY) {
             return res.status(400).json({

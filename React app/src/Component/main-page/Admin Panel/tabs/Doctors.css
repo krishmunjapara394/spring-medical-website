@@ -382,45 +382,66 @@
 
 .action-buttons {
     display: flex;
-    gap: 0.5rem;
+    align-items: center;
+    gap: 0.6rem;
 }
 
+/* Compact, pill-like icon buttons that match the design in the screenshot */
 .btn-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    display: flex;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
+    padding: 0;
     border: none;
     cursor: pointer;
-    transition: all 0.3s ease;
-    color: white;
-}
-
-.btn-icon.btn-primary {
-    background-color: #0077B6;
-}
-
-.btn-icon.btn-warning {
-    background-color: #ffc107;
-}
-
-.btn-icon.btn-danger {
-    background-color: #dc3545;
-}
-
-.btn-icon.btn-secondary {
+    transition: all 0.2s ease-in-out;
+    color: #ffffff;
     background-color: #6c757d;
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.18);
+    line-height: 0; /* keep svg perfectly centered */
 }
 
-.btn-icon.btn-success {
-    background-color: #28a745;
+.btn-icon svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+    fill: currentColor; /* ensure react-icons match button text color */
+}
+
+/* Specific colors for each action – blue, yellow, gray, red */
+.btn-icon.btn-icon-view {
+    background: linear-gradient(135deg, #0066aa 0%, #008bd6 100%);
+}
+
+.btn-icon.btn-icon-edit {
+    background: linear-gradient(135deg, #ffb300 0%, #ffd54f 100%);
+}
+
+.btn-icon.btn-icon-pause {
+    background: #6c757d;
+}
+
+.btn-icon.btn-icon-play {
+    background: #28a745;
+}
+
+.btn-icon.btn-icon-delete {
+    background: linear-gradient(135deg, #e53935 0%, #f44336 100%);
+}
+
+/* Ensure the icons are always white and clearly visible */
+.btn-icon,
+.btn-icon svg {
+    color: #ffffff !important;
+    fill: #ffffff !important;
 }
 
 .btn-icon:hover {
     transform: translateY(-2px);
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.28);
 }
 
 /* Empty State */

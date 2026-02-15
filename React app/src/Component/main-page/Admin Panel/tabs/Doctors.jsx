@@ -526,28 +526,28 @@ const Doctors = () => {
                                 </div>
                                 <div className="action-buttons">
                                     <button
-                                        className="btn-icon btn-primary"
+                                        className="btn-icon btn-icon-view"
                                         onClick={() => openModal('view', doctor)}
                                         title="View Details"
                                     >
                                         <FaEye />
                                     </button>
                                     <button
-                                        className="btn-icon btn-warning"
+                                        className="btn-icon btn-icon-edit"
                                         onClick={() => openModal('edit', doctor)}
                                         title="Edit Doctor"
                                     >
                                         <FaEdit />
                                     </button>
                                     <button
-                                        className={`btn-icon ${doctor.isActive ? 'btn-secondary' : 'btn-success'}`}
+                                        className={`btn-icon ${doctor.isActive ? 'btn-icon-pause' : 'btn-icon-play'}`}
                                         onClick={() => toggleDoctorStatus(doctor._id, doctor.isActive)}
                                         title={doctor.isActive ? 'Deactivate' : 'Activate'}
                                     >
                                         {doctor.isActive ? <FaPause /> : <FaPlay />}
                                     </button>
                                     <button
-                                        className="btn-icon btn-danger"
+                                        className="btn-icon btn-icon-delete"
                                         onClick={() => handleDeleteDoctor(doctor._id)}
                                         title="Delete Doctor"
                                     >
