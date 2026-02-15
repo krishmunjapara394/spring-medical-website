@@ -1,0 +1,492 @@
+/* Header Styles */
+
+/* COVID Info Bar */
+.nav-error {
+    padding: 0;
+}
+
+.head-1 {
+    background-color: #FECC53;
+    color: #2A3D53;
+    padding: 0.75rem 0;
+}
+
+.covid-info-text {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+}
+
+.covid-icon {
+    margin-right: 0.5rem;
+    font-size: 1rem;
+}
+
+.covid-separator {
+    margin: 0 1rem;
+}
+
+/* Contact Info Bar */
+
+
+.contact-info-row {
+    align-items: center;
+}
+
+.contact-info-item {
+    padding: 0.75rem 1rem;
+}
+
+.contact-info-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 0;
+}
+
+.contact-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    flex-shrink: 0;
+}
+
+.contact-icon {
+    font-size: 2rem;
+    color: #0077B6;
+}
+
+.contact-details {
+    flex: 1;
+    padding-left: 0.5rem;
+}
+
+.contact-label {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: #2A3D53;
+}
+
+.contact-value {
+    font-size: 0.9rem;
+    margin-bottom: 0;
+    color: #2A3D53;
+    word-break: break-word;
+}
+
+/* Main Navigation */
+.navbar {
+    padding: 0.75rem 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.header-logo {
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    transition: opacity 0.3s ease;
+}
+
+.header-logo:hover {
+    opacity: 0.8;
+}
+
+.header-logo img {
+    height: auto;
+    max-height: 50px;
+    width: auto;
+    display: block;
+}
+
+.main-nav-list {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0 1rem;
+    flex-wrap: wrap;
+}
+
+
+.nav-link {
+    color: #2A3D53;
+    font-weight: 500;
+}
+
+.nav-item a {
+    color: black;
+    width: max-content;
+    position: relative;
+    cursor: pointer;
+}
+
+.nav-item a::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    height: 4px;
+    width: 100%;
+    left: 0;
+    border-bottom: 3px solid #00B4D8;
+    transition: 0.3s;
+    transition-timing-function: ease-in-out;
+    transform: scaleX(0);
+}
+
+.nav-item a:hover::after {
+    transform: scaleX(1);
+}
+
+.nav-item a:hover {
+    color: #00B4D8;
+    transition-duration: 0.3s;
+}
+
+
+/* Dropdown Styles */
+.nav-item.dropdown {
+    position: relative;
+}
+
+.nav-item.dropdown .dropdown-toggle {
+    color: #2A3D53;
+}
+
+.nav-item.dropdown .dropdown-toggle::after {
+    margin-left: 0.5rem;
+    vertical-align: 0.15em;
+    border-top: 0.3em solid;
+    border-right: 0.3em solid transparent;
+    border-bottom: 0;
+    border-left: 0.3em solid transparent;
+}
+
+.nav-item.dropdown.active .dropdown-toggle,
+.nav-item.dropdown:hover .dropdown-toggle {
+    color: #00B4D8;
+}
+
+.nav-item.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu {
+    border: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    padding: 0.5rem 0;
+    margin-top: 0.5rem;
+    border-radius: 8px;
+    min-width: 220px;
+}
+
+.dropdown-item {
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #2A3D53;
+    text-decoration: none;
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: none;
+    text-wrap: nowrap;
+}
+
+.dropdown-item:hover {
+    background-color: #f8f9fa;
+    color: #00B4D8;
+}
+
+.dropdown-item.active {
+    background-color: #e7f5f9;
+    color: #00B4D8;
+    font-weight: 600;
+}
+
+/* Header Actions */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 1rem;
+    margin-left: auto;
+}
+
+.head-btn {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(to right, rgb(0, 92, 141), rgb(0, 119, 182));
+    border: none;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    color: #fff;
+    padding: 0.625rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.head-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.2);
+    transition: left 0.4s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+    z-index: 1;
+}
+
+.head-btn:hover::before {
+    left: 0;
+}
+
+.head-btn i {
+    margin-left: 0.5rem;
+    transition: transform 0.4s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+    font-size: 1.2rem;
+}
+
+.head-btn:hover i {
+    transform: translateX(5px);
+}
+
+.head-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Profile Icon Styles */
+.profile-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.profile-icon-btn {
+    background: none;
+    border: none;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-icon-btn:hover {
+    background-color: rgba(0, 119, 182, 0.1);
+}
+
+.profile-menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    min-width: 150px;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.profile-menu-item {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    display: flex;
+    align-items: center;
+    color: #2A3D53;
+    font-weight: 500;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+}
+
+.profile-menu-item:hover {
+    background-color: #f8f9fa;
+    color: #0077B6;
+}
+
+.profile-menu-item i {
+    font-size: 1rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .navbar-collapse {
+        margin-top: 1rem;
+    }
+
+    .main-nav-list {
+        padding: 0.5rem 0;
+        gap: 0.25rem;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-item {
+        width: 100%;
+    }
+
+    .nav-item .nav-link {
+        padding: 0.75rem 1rem;
+        width: 100%;
+    }
+
+    .nav-item .nav-link::after {
+        left: 1rem;
+        transform: translateX(0) scaleX(0);
+        width: calc(100% - 2rem);
+    }
+
+    .nav-item:hover .nav-link::after,
+    .nav-item.active .nav-link::after {
+        transform: translateX(0) scaleX(1);
+    }
+
+    .header-actions {
+        padding: 1rem 0 0 0;
+        margin-left: 0;
+        width: 100%;
+        justify-content: flex-start;
+        gap: 0.75rem;
+        border-top: 1px solid rgba(0, 0, 0, 0.1);
+        margin-top: 1rem;
+        padding-top: 1rem;
+    }
+
+    .head-btn {
+        padding: 0.5rem 1.25rem;
+        font-size: 0.9rem;
+    }
+
+    .contact-info-item {
+        padding: 0.5rem 0;
+    }
+
+    .contact-info-wrapper {
+        gap: 0.75rem;
+    }
+
+    .contact-icon {
+        font-size: 1.75rem;
+    }
+
+    .dropdown-menu {
+        position: static !important;
+        float: none;
+        width: 100%;
+        margin-top: 0;
+        box-shadow: none;
+        border: none;
+        padding-left: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .covid-info-text {
+        font-size: 0.8rem;
+        padding: 0.5rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .covid-separator {
+        margin: 0 0.5rem;
+    }
+
+    .contact-icon {
+        font-size: 1.5rem;
+    }
+
+    .contact-label {
+        font-size: 0.9rem;
+    }
+
+    .contact-value {
+        font-size: 0.85rem;
+    }
+
+    .header-logo img {
+        max-height: 40px;
+    }
+
+    .head-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+    
+    .profile-menu {
+        right: 0;
+        min-width: 130px;
+    }
+
+    .navbar {
+        padding: 0.5rem 0;
+    }
+
+    .main-nav-list {
+        padding: 0.5rem 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .covid-info-text {
+        font-size: 0.75rem;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .covid-separator {
+        display: none;
+    }
+
+    .contact-icon {
+        font-size: 1.25rem;
+        min-width: 30px;
+    }
+
+    .contact-label {
+        font-size: 0.85rem;
+    }
+
+    .contact-value {
+        font-size: 0.8rem;
+    }
+
+    .header-logo img {
+        max-height: 35px;
+    }
+
+    .head-btn {
+        padding: 0.5rem 0.875rem;
+        font-size: 0.8rem;
+    }
+
+    .navbar {
+        padding: 0.5rem 0;
+    }
+
+    .main-nav-list {
+        padding: 0.5rem 0;
+    }
+
+    .nav-item .nav-link {
+        padding: 0.625rem 0.875rem;
+        font-size: 0.9rem;
+    }
+}

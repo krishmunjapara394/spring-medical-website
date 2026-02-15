@@ -1,24 +1,67 @@
 import { useDispatch, useSelector } from "react-redux"
 import { useNavigate } from "react-router-dom"
-import logo from '../Home Page/IMG/logo-2.svg'
 import fLogo from '../Home Page/IMG/logo (2).svg'
 import { useFormik } from "formik"
 import './appointment.css'
 import AOS from 'aos';
 import 'aos/dist/aos.css';
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import { initializeAOS } from "../AOS Animation/aosSlice"
-import { navbar1Data } from "../Home Page/HTML/Home-PageSlice"
+import { toast } from "react-toastify"
+import axios from 'axios'
+import Header from '../Header/Header'
+import Footer from '../Footer/Footer'
 
 const Appointment = () => {
-    const navbar = useSelector(state => state.homePage.navbar1)
     const aosSettings = useSelector((state) => state.aos.settings);
     const aosInitialized = useSelector((state) => state.aos.initialized);
     const navigate = useNavigate()
     const dispatch = useDispatch()
 
+    // Authentication state
+    const [isAuthenticated, setIsAuthenticated] = useState(false)
+    const [authLoading, setAuthLoading] = useState(true)
+    const [currentUser, setCurrentUser] = useState(null)
+
+    // Check authentication status on component mount
+    const checkAuthStatus = async () => {
+        const token = localStorage.getItem('authToken')
+        if (!token) {
+            setAuthLoading(false)
+            // Redirect to login if not authenticated
+            navigate('/Login')
+            return
+        }
+
+        try {
+            const response = await axios.get(process.env.REACT_APP_ENDPOINT + '/auth/status', {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            })
+
+            if (response.data.code === 200) {
+                setIsAuthenticated(true)
+                setCurrentUser(response.data.data.user)
+            } else {
+                localStorage.removeItem('authToken')
+                setIsAuthenticated(false)
+                setCurrentUser(null)
+                // Redirect to login if token is invalid
+                navigate('/Login')
+            }
+        } catch (error) {
+            localStorage.removeItem('authToken')
+            setIsAuthenticated(false)
+            setCurrentUser(null)
+            // Redirect to login on error
+            navigate('/Login')
+        }
+        setAuthLoading(false)
+    }
+
     useEffect(() => {
-        dispatch(navbar1Data())
+        checkAuthStatus()
     }, [])
 
     useEffect(() => {
@@ -75,6 +118,19 @@ const Appointment = () => {
         navigate('/BookAppointment')
     }
 
+    const handleLogout = async () => {
+        try {
+            await axios.post( process.env.REACT_APP_ENDPOINT + '/auth/logout')
+        } catch (error) {
+            // Ignore logout API errors
+        }
+        localStorage.removeItem('authToken')
+        setIsAuthenticated(false)
+        setCurrentUser(null)
+        toast.success('Logged out successfully')
+        navigate('/Login')
+    }
+
     const formik = useFormik({
         initialValues: {
             name: "",
@@ -118,86 +174,39 @@ const Appointment = () => {
             }
             return errors
         },
-        onSubmit: (values, { resetForm }) => {
-            console.log(values)
-            let data = JSON.parse(localStorage.getItem('Appointment')) || []
-            localStorage.setItem('Appointment', JSON.stringify([...data, values]))
-            resetForm()
+        onSubmit: async (values, { resetForm }) => {
+            try {
+                const token = localStorage.getItem('authToken')
+                const response = await axios.post(process.env.REACT_APP_ENDPOINT + '/appointment/book', values, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                })
+
+                if (response.data.code === 201) {
+                    toast.success('Appointment booked successfully')
+                    resetForm()
+                }
+            } catch (error) {
+                toast.error(error.response?.data?.message || 'Failed to book appointment')
+            }
         }
     })
 
+    // Loading state
+    if (authLoading) {
+        return (
+            <div className="d-flex justify-content-center align-items-center min-vh-100">
+                <div className="spinner-border text-primary" role="status">
+                    <span className="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        )
+    }
+
     return (
         <>
-            <div className="container-fluid nav-error" data-aos="fade-down" data-aos-duration="1000">
-                <div className="row">
-                    <div className="col-12 text-center head-1">
-                        <p className="pt-1 "><i className="bi bi-exclamation-circle-fill pe-2 ps-5"></i> COVID-19 information<span
-                            className="ps-5 pe-5"> | </span>SPRING MEDICAL COVID-19 SAFETY PLAN</p>
-                    </div>
-                </div>
-            </div>
-            <div className="container nav-number">
-                <div className="row">
-                    {
-                        navbar?.map((a, idx) => {
-                            return (
-                                <div className="col-4" key={idx}>
-                                    <div className="row" data-aos="fade-right" data-aos-duration="1000">
-                                        <div className="col-3 text-end my-3 head-2">
-                                            <p className="pt-1"><i className={a?.icon} /></p>
-                                        </div>
-                                        <div className="col-9 my-3 ps-5">
-                                            <div className="row border-end head-3">
-                                                <div className="col-12 pt-2 head3-1">
-                                                    <h6>{a?.i_title}</h6>
-                                                </div>
-                                                <div className="col-12">
-                                                    <p>{a?.description}</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            )
-                        })
-                    }
-                </div>
-            </div>
-            <nav className="navbar navbar-expand-lg bg-body-tertiary sticky-top">
-                <div className="container">
-                    <a className="navbar-brand ps-5" data-aos="fade-right" data-aos-duration="1000" href="#"><img src={logo} alt="Logo" /></a>
-                    <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
-                        aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
-                        <span className="navbar-toggler-icon"></span>
-                    </button>
-                    <div className="collapse navbar-collapse" id="navbarNavDropdown">
-                        <ul className="navbar-nav ps-5">
-                            <li onClick={HomePage} className="nav-item nav-link ps-xxl-5" style={{ cursor: 'pointer' }}>Home</li>
-                            <li onClick={WhySpring} style={{ cursor: 'pointer' }} className="nav-item nav-link ps-xxl-4">Why Spring</li>
-                            <li className="nav-item-1 dropdown ps-xxl-4">
-                                <a className="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    Our Services
-                                </a>
-                                <ul className="dropdown-menu">
-                                    <li onClick={FamilyPhysicians} style={{ cursor: 'pointer' }} className="dropdown-item">Family Physicians</li>
-                                    <li onClick={FootOrthotics} style={{ cursor: 'pointer' }} className="dropdown-item">Foot Orthotics</li>
-                                    <li onClick={OurService} style={{ cursor: 'pointer' }} className="dropdown-item">Our Service</li>
-                                    <li onClick={Shockwave} style={{ cursor: 'pointer' }} className="dropdown-item">Shockwave</li>
-                                    <li onClick={HolterMonitering} style={{ cursor: 'pointer' }} className="dropdown-item">Holter Monitering</li>
-                                    <li onClick={Electrocardiogram} style={{ cursor: 'pointer' }} className="dropdown-item">Electrocardiogram</li>
-                                    <li onClick={HerbalTherapy} style={{ cursor: 'pointer' }} className="dropdown-item">Traditional Chinese Herbal Therapy</li>
-                                </ul>
-                            </li>
-                            <li onClick={OurTeam} style={{ cursor: 'pointer' }} className="nav-item ps-xxl-4 nav-link">Our Team</li>
-                            <li onClick={BlogPost} style={{ cursor: 'pointer' }} className="nav-item nav-link ps-xxl-4">Blog</li>
-                            <li onClick={ContactUs} style={{ cursor: 'pointer' }} className="nav-item nav-link ps-xxl-4">Contact us</li>
-                            <li className="nav-item1 ms-xl-5 ps-xl-5" data-aos="fade-left" data-aos-duration="1000">
-                                <button onClick={BookAppointment} className="head-btn px-4 rounded-pill py-2">Book An Appoinment <i className="bi bi-arrow-right-short"></i></button>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </nav>
+            <Header />
 
             <div className="container mt-5">
                 <div className="row justify-content-center">
@@ -302,7 +311,7 @@ const Appointment = () => {
                                         onChange={formik.handleChange}
                                     />
                                     <label className="form-check-label" for="doctor1">
-                                        Doctor 1
+                                    Cardiologist
                                     </label>
                                 </div>
                                 <div className="form-check">
@@ -315,7 +324,7 @@ const Appointment = () => {
                                         onChange={formik.handleChange}
                                     />
                                     <label className="form-check-label" for="doctor2">
-                                        Doctor 2
+                                    Dermatologist
                                     </label>
                                 </div>
                                 <div className="form-check">
@@ -328,7 +337,7 @@ const Appointment = () => {
                                         onChange={formik.handleChange}
                                     />
                                     <label className="form-check-label" for="doctor3">
-                                        Doctor 3
+                                    Orthopedic Surgeon
                                     </label>
                                 </div>
                                 {formik.errors.doctor && <p id="errorDoctor">{formik.errors.doctor}</p>}
@@ -386,43 +395,7 @@ const Appointment = () => {
                     </div>
                 </div>
             </section>
-            <footer className="py-5 footer">
-                <div className="container">
-                    <div className="row" id="footer">
-                        <div className="col-md-4" data-aos="zoom-in-down" data-aos-duration="1000">
-                            <img src={fLogo} alt="" />
-                            <p className="mt-4">Spring Medical Centre is the North Burnaby premier provider of integrated medical services. With an extensive range of services we streamline the healing process for our patients as we offer both a Family Physician, and team of practitioners, all in ONE location.</p>
-                            <div className="social-icons mt-5">
-                                <i className="bi bi-google"></i>
-                                <i className="bi bi-instagram"></i>
-                                <i className="bi bi-facebook"></i>
-                                <i className="bi bi-twitter"></i>
-                                <i className="bi bi-linkedin"></i>
-                                <i className="bi bi-youtube"></i>
-                            </div>
-                        </div>
-                        <div className="col-md-4" data-aos="zoom-in-down" data-aos-duration="1000">
-                            <h5 className="fs-3 mt-3">Contact Us</h5>
-                            <ul className="list-unstyled mt-4 foot-1">
-                                <li className="mt-2"><i className="bi bi-telephone-fill pe-4"></i> 604-428-3263</li>
-                                <li className="mt-2"><i className="bi bi-envelope-fill pe-4"></i> info@springmedicalcentre.com</li>
-                                <li className="mt-2"><i className="bi bi-geo-alt-fill pe-4"></i> 4463 Lougheed Hwy, Burnaby, BC V5C 3Z2
-                                </li>
-                            </ul>
-                        </div>
-                        <div className="col-md-4" data-aos="zoom-in-down" data-aos-duration="1000">
-                            <h5 className="fs-3">Latest News</h5>
-                            <ul className="list-unstyled mt-4">
-                                <li>Lorem ipsum is simply dummy text of the printing and typesetting industry.</li>
-                                <li>Lorem ipsum has been the industry's standard dummy text ever since the 1500s.</li>
-                            </ul>
-                        </div>
-                        <div className="col-12 text-center border-top p-4 mt-5" data-aos="zoom-in-down" data-aos-duration="1000">
-                            <p className="small text-light">© Copyright 2023 by Spring Medical Centre. All Rights Reserved.</p>
-                        </div>
-                    </div>
-                </div>
-            </footer>
+            <Footer />
         </>
     )
 }

@@ -46,7 +46,77 @@
     --h3-font-weight: 600;
     --p-font-weight: 400;
 }
-  .appointment-form {
+/* Authentication Styles */
+.auth-container {
+    background-color: var(--color3);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.auth-tabs {
+    display: flex;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #ddd;
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 10px 20px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color4);
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.auth-tab.active {
+    color: var(--color1);
+    border-bottom-color: var(--color1);
+}
+
+.auth-tab:hover {
+    color: var(--color1);
+}
+
+.auth-form {
+    background-color: var(--color3);
+    padding: 0;
+}
+
+.auth-form .form-group {
+    margin-bottom: 20px;
+}
+
+.auth-form .form-label {
+    font-weight: 600;
+    color: var(--color4);
+    margin-bottom: 8px;
+}
+
+.auth-form .form-control {
+    border: 2px solid var(--color2);
+    border-radius: 5px;
+    padding: 12px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+.auth-form .form-control:focus {
+    border-color: var(--color1);
+    box-shadow: 0 0 0 0.2rem rgba(0, 119, 182, 0.25);
+}
+
+.error-text {
+    color: #dc3545;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.appointment-form {
     background-color: var(--color3);
     padding: 30px;
     border-radius: 10px;

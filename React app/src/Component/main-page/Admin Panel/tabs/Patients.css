@@ -1,0 +1,536 @@
+/* Patients Filters Enhancement */
+.patients-filters {
+    background: white;
+    border: 1.5px solid #e9ecef;
+    border-left: 4px solid #0077B6;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+.patients-filters:hover {
+    box-shadow: 0 4px 16px rgba(0, 119, 182, 0.12);
+    border-left-color: #00B4D8;
+}
+
+.patients-filters .filters-header-common {
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(0, 119, 182, 0.1);
+    margin-bottom: 1.5rem;
+}
+
+.patients-filters .filters-header-common h5 {
+    color: #0077B6;
+    display: flex;
+    align-items: center;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.patients-filters .filters-header-common h5 i {
+    font-size: 1.25rem;
+}
+
+.patients-filters .filters-row-common {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+    align-items: end;
+}
+
+.patients-filters .filter-group-common {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.patients-filters .filter-group-common label {
+    font-weight: 600;
+    color: #2A3D53;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.patients-filters .filter-group-common label i {
+    color: #0077B6;
+    font-size: 1rem;
+}
+
+.filter-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.filter-dropdown-icon {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    pointer-events: none;
+    z-index: 2;
+    font-size: 0.875rem;
+}
+
+.filter-search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    pointer-events: none;
+    z-index: 2;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.patients-filters .filter-input-wrapper select {
+    width: 100%;
+    padding: 0.875rem 2.5rem 0.875rem 1rem;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 10px;
+    background-color: #fafafa;
+    color: #2A3D53;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+}
+
+.patients-filters .filter-input-wrapper select:focus {
+    outline: none;
+    border-color: #0077B6;
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.1);
+}
+
+.patients-filters .filter-input-wrapper select:hover {
+    border-color: #0077B6;
+    background-color: white;
+}
+
+.patients-filters .filter-input-wrapper input {
+    width: 100%;
+    padding: 0.875rem 1rem 0.875rem 2.75rem;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 10px;
+    background-color: #fafafa;
+    color: #2A3D53;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.patients-filters .filter-input-wrapper input:focus {
+    outline: none;
+    border-color: #0077B6;
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.1);
+}
+
+.patients-filters .filter-input-wrapper input:focus + .filter-search-icon,
+.patients-filters .filter-input-wrapper:has(input:focus) .filter-search-icon {
+    color: #0077B6;
+}
+
+.patients-filters .filter-input-wrapper input:hover {
+    border-color: #0077B6;
+    background-color: white;
+}
+
+.filter-action-group {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    margin-top: auto;
+}
+
+.btn-clear-filters {
+    width: 100%;
+    justify-content: center;
+    padding: 0.875rem 1.5rem;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-clear-filters:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+}
+
+.btn-clear-filters i {
+    font-size: 1rem;
+}
+
+/* Active Filter Indicator */
+.patients-filters .filter-group-common:has(select[value]:not([value=""])) label,
+.patients-filters .filter-group-common:has(input[value]:not([value=""])) label {
+    color: #0077B6;
+}
+
+.patients-filters .filter-group-common:has(select[value]:not([value=""])) label i,
+.patients-filters .filter-group-common:has(input[value]:not([value=""])) label i {
+    color: #0077B6;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* Responsive Filters */
+@media (max-width: 992px) {
+    .patients-filters .filters-row-common {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filter-action-group {
+        grid-column: 1 / -1;
+        margin-top: 0;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .patients-filters .filters-row-common {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .filter-action-group {
+        grid-column: 1;
+        margin-top: 0.5rem;
+    }
+
+    .patients-filters .filter-group-common {
+        gap: 0.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .patients-filters {
+        padding: 1.25rem !important;
+    }
+
+    .patients-filters .filters-header-common {
+        padding-bottom: 0.75rem;
+        margin-bottom: 1rem;
+    }
+
+    .patients-filters .filters-header-common h5 {
+        font-size: 1rem;
+    }
+
+    .patients-filters .filter-input-wrapper select,
+    .patients-filters .filter-input-wrapper input {
+        padding: 0.75rem;
+        padding-left: 2.5rem;
+        font-size: 0.9rem;
+    }
+
+    .patients-filters .filter-input-wrapper select {
+        padding-right: 2.25rem;
+    }
+
+    .filter-search-icon {
+        left: 0.875rem;
+        font-size: 0.95rem;
+    }
+
+    .filter-dropdown-icon {
+        right: 0.875rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* Patients Table Card */
+.patients-table-card {
+    overflow: hidden;
+}
+
+.patient-page-info {
+    font-size: 0.875rem;
+    color: #6c757d;
+    font-weight: 500;
+    background: #f8f9fa;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+}
+
+/* Enhanced Table Styles */
+.patients .admin-table tbody tr {
+    transition: all 0.2s ease;
+}
+
+.patients .admin-table tbody tr:hover {
+    background: linear-gradient(135deg, rgba(0, 119, 182, 0.03) 0%, rgba(0, 180, 216, 0.03) 100%);
+    transform: scale(1.01);
+    box-shadow: 0 2px 8px rgba(0, 119, 182, 0.1);
+}
+
+.patients .admin-table td {
+    vertical-align: middle;
+}
+
+/* Button Enhancements */
+.patients .btn-admin.btn-sm {
+    padding: 0.5rem;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.patients .btn-admin.btn-sm:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Statistics Grid */
+.patients-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .patients-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .patients-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Patient Actions */
+.patient-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* Table Alignment */
+.patients .admin-table th,
+.patients .admin-table td {
+    vertical-align: middle;
+}
+
+.patients .admin-table th.text-center,
+.patients .admin-table td.text-center {
+    text-align: center;
+}
+
+.patients .admin-table th.text-start,
+.patients .admin-table td.text-start {
+    text-align: left;
+}
+
+/* Patient View Modal */
+.patient-details-modal {
+    padding: 0;
+}
+
+.patient-view-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, rgba(0, 119, 182, 0.05) 0%, rgba(0, 180, 216, 0.05) 100%);
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(0, 119, 182, 0.1);
+}
+
+.patient-view-avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #0077B6 0%, #00B4D8 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 2rem;
+    font-weight: 600;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 119, 182, 0.3);
+}
+
+.patient-view-info h4 {
+    margin: 0 0 0.5rem 0;
+    color: #2A3D53;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.patient-view-status {
+    margin-top: 0.5rem;
+}
+
+.patient-view-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.view-section {
+    padding: 1.25rem;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border: 1px solid #e9ecef;
+}
+
+.section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2A3D53;
+    margin: 0 0 1rem 0;
+    display: flex;
+    align-items: center;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid rgba(0, 119, 182, 0.1);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.info-label {
+    font-size: 0.875rem;
+    color: #6c757d;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.info-value {
+    font-size: 1rem;
+    color: #2A3D53;
+    font-weight: 600;
+}
+
+.reason-content,
+.notes-content {
+    padding: 1rem;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+.reason-content p,
+.notes-content p {
+    margin: 0;
+    color: #2A3D53;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* Form Modal */
+.patient-form-modal {
+    padding: 0.5rem 0;
+}
+
+.patient-form-modal .form-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: #2A3D53;
+    margin-bottom: 0.5rem;
+}
+
+.patient-form-modal .form-control {
+    padding: 0.875rem 1rem;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 10px;
+    background-color: #fafafa;
+    transition: all 0.3s ease;
+}
+
+.patient-form-modal .form-control:focus {
+    outline: none;
+    border-color: #0077B6;
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.1);
+}
+
+.patient-form-modal .form-text {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: #6c757d;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .filter-action-group {
+        margin-top: 1rem;
+    }
+    
+    .patient-page-info {
+        display: none;
+    }
+
+    .patient-view-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .patients .admin-table {
+        font-size: 0.875rem;
+    }
+
+    .patients .admin-table th,
+    .patients .admin-table td {
+        padding: 0.75rem 0.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .patient-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .patient-actions .btn-admin {
+        width: 100%;
+    }
+}
+

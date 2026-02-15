@@ -18,7 +18,13 @@ import FootOrthotics from './Component/main-page/our services/Our Services Foot 
 import OurTeam from './Component/main-page/Our Team/Our Team.jsx';
 import LearnMore from './Component/main-page/Learn More/learnmore.jsx';
 import ContactUs from './Component/main-page/Contact Us/Contact Us.jsx';
-import Dashboard from './Component/main-page/Admin Panal/AdminPanal.jsx';
+import Login from './Component/main-page/Login/Login.jsx';
+import AdminLogin from './Component/main-page/Admin Panel/AdminLogin.jsx';
+import AdminRegister from './Component/main-page/Admin Panel/AdminRegister.jsx';
+import AdminPanel from './Component/main-page/Admin Panel/AdminPanel.jsx';
+import UserAccount from './Component/main-page/User Account/UserAccount.jsx';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
@@ -41,10 +47,17 @@ root.render(
 
         <Route path='/LearnMore' element={<LearnMore />} />
         <Route path='/BookAppointment' element={<Appointment />} />
-        <Route path='/Adminpanal' element={<Dashboard />} />
+        <Route path='/Login' element={<Login />} />
+        <Route path='/user-account' element={<UserAccount />} />
+
+              {/* Admin Routes */}
+              <Route path='/admin-login' element={<AdminLogin />} />
+              <Route path='/admin-register' element={<AdminRegister />} />
+              <Route path='/admin-panel' element={<AdminPanel />} />
 
         <Route path='*' element={<h1>404 Page Not Found</h1>}/>
       </Routes>
     </BrowserRouter>
+    <ToastContainer />
   </Provider>
 );

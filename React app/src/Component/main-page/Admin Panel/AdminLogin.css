@@ -1,0 +1,272 @@
+/* Import existing styles */
+@import url('../Book Appoinment/appointment.css');
+
+/* Admin Login Page Styles */
+.admin-login-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--color5) 0%, var(--color3) 100%);
+    padding: 60px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.admin-login-page::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.auth-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.1),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    border: none;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.auth-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.15),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+.auth-logo {
+    max-width: 200px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.auth-title {
+    color: var(--color1);
+    font-size: var(--h2-font);
+    font-weight: var(--h2-font-weight);
+    margin-bottom: 8px;
+}
+
+.auth-subtitle {
+    color: var(--color4);
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 30px;
+}
+
+/* Auth Form */
+.auth-form {
+    background: transparent;
+    padding: 0;
+    opacity: 0;
+    transform: translateX(20px);
+    animation: slideIn 0.5s ease forwards;
+    position: relative;
+    width: 100%;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.auth-form .form-group {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.auth-form .form-group.has-error .form-label {
+    top: 0;
+    transform: translateY(-50%) scale(0.9);
+    background: white;
+    color: var(--color1);
+    font-weight: 600;
+}
+
+.auth-form .form-group.has-error .form-control {
+    text-align: left;
+    border-color: #dc3545;
+}
+
+.auth-form .form-label {
+    font-weight: 500;
+    color: var(--color4);
+    font-size: 14px;
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    padding: 0 5px;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    margin: 0;
+}
+
+.auth-form .form-control {
+    border: 2px solid var(--color3);
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 16px;
+    font-weight: 400;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--color8);
+    width: 100%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    text-align: left;
+    text-align-last: left;
+}
+
+.auth-form .form-control:focus {
+    border-color: var(--color1);
+    background: white;
+    box-shadow: 0 4px 8px rgba(0, 119, 182, 0.15);
+    outline: none;
+}
+
+.auth-form .form-control:focus + .form-label,
+.auth-form .form-control:not(:placeholder-shown) + .form-label,
+.auth-form .form-group.has-error .form-label {
+    top: 0;
+    transform: translateY(-50%) scale(0.9);
+    background: white;
+    color: var(--color1);
+    font-weight: 600;
+}
+
+.auth-form .form-control::placeholder {
+    color: transparent;
+    text-align: left;
+}
+
+.auth-form .form-control:focus::placeholder {
+    color: transparent;
+    opacity: 0;
+}
+
+
+.error-text {
+    color: #dc3545;
+    font-size: 14px;
+    margin-top: 5px;
+    font-weight: 500;
+}
+
+/* Footer Links */
+.admin-login-footer {
+    text-align: center;
+    margin-top: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.admin-login-footer p {
+    margin-bottom: 0.75rem;
+    color: var(--color6);
+    font-size: 0.9rem;
+}
+
+.admin-register-link {
+    color: var(--color1);
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+}
+
+.admin-register-link:hover {
+    color: var(--color2);
+    text-decoration: none;
+}
+
+.admin-back-link {
+    color: var(--color1);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.admin-back-link:hover {
+    color: var(--color2);
+    text-decoration: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .admin-login-page {
+        padding: 40px 15px;
+    }
+
+    .auth-card {
+        padding: 30px 20px;
+        margin: 20px;
+    }
+
+    .auth-logo {
+        max-width: 150px;
+    }
+
+    .auth-title {
+        font-size: var(--h3-font);
+    }
+
+    .auth-subtitle {
+        font-size: 16px;
+    }
+
+    .auth-form .form-control {
+        padding: 12px 15px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 25px 15px;
+        margin: 10px;
+    }
+}
+
+/* Animation Effects */
+.auth-card {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

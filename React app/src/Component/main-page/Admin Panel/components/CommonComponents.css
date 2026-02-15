@@ -1,0 +1,347 @@
+/* Common Stat Card Styles */
+.admin-stat-card {
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid #f0f0f0;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.admin-stat-card .card-body {
+    padding: 1.25rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.admin-stat-card-header {
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.2px;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.admin-stat-card-title {
+    flex: 1;
+    margin: 0 !important;
+    white-space: normal;
+    word-wrap: break-word;
+    word-break: break-word;
+    line-height: 1.4;
+    overflow: visible;
+    text-overflow: unset;
+    hyphens: auto;
+    min-width: 0;
+    font-size: 0.9rem;
+}
+
+.admin-stat-card-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 1rem 0 0.75rem 0;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    word-break: break-word;
+}
+
+.admin-stat-card-change {
+    font-size: 0.875rem;
+    margin: 0;
+    opacity: 0.85;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+
+.stat-card-icon {
+    flex-shrink: 0;
+    opacity: 0.9;
+}
+
+/* Responsive Stat Card Styles */
+@media (max-width: 768px) {
+    .admin-stat-card-header {
+        min-height: 55px;
+        padding: 0.875rem 1rem;
+        font-size: 0.85rem;
+    }
+
+    .admin-stat-card-title {
+        font-size: 0.85rem;
+    }
+
+    .admin-stat-card-value {
+        font-size: 2rem;
+        margin: 0.875rem 0 0.625rem 0;
+    }
+
+    .admin-stat-card-change {
+        font-size: 0.8rem;
+    }
+
+    .stat-card-icon {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .admin-stat-card-header {
+        min-height: auto;
+        padding: 0.875rem;
+        gap: 0.5rem;
+    }
+
+    .admin-stat-card-title {
+        font-size: 0.8rem;
+        line-height: 1.3;
+    }
+
+    .admin-stat-card-value {
+        font-size: 1.875rem;
+    }
+
+    .stat-card-icon {
+        font-size: 0.95rem;
+    }
+}
+
+/* Common Status Badge Styles */
+.admin-status-badge {
+    padding: 0.375rem 0.875rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-block;
+    letter-spacing: 0.3px;
+    text-transform: capitalize;
+}
+
+.admin-status-pending {
+    background-color: rgba(255, 193, 7, 0.15);
+    color: #d39e00;
+}
+
+.admin-status-confirmed {
+    background-color: rgba(40, 167, 69, 0.15);
+    color: #28a745;
+}
+
+.admin-status-cancelled {
+    background-color: rgba(220, 53, 69, 0.15);
+    color: #dc3545;
+}
+
+.admin-status-rejected {
+    background-color: rgba(220, 53, 69, 0.15);
+    color: #dc3545;
+}
+
+.admin-status-completed {
+    background-color: rgba(0, 119, 182, 0.15);
+    color: #0077B6;
+}
+
+/* Common Action Button Styles */
+.btn-action {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0;
+    font-size: 0.875rem;
+}
+
+.btn-action-sm {
+    width: 28px;
+    height: 28px;
+    font-size: 0.75rem;
+}
+
+.btn-action-primary {
+    background-color: #0077B6;
+    color: white;
+}
+
+.btn-action-primary:hover {
+    background-color: #005b8c;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 5px rgba(0, 119, 182, 0.3);
+}
+
+.btn-action-success {
+    background-color: #28a745;
+    color: white;
+}
+
+.btn-action-success:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 5px rgba(40, 167, 69, 0.3);
+}
+
+.btn-action-warning {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.btn-action-warning:hover {
+    background-color: #e0a800;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 5px rgba(255, 193, 7, 0.3);
+}
+
+.btn-action-danger {
+    background-color: #dc3545;
+    color: white;
+}
+
+.btn-action-danger:hover {
+    background-color: #c82333;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 5px rgba(220, 53, 69, 0.3);
+}
+
+.btn-action-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-action-secondary:hover {
+    background-color: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 5px rgba(108, 117, 125, 0.3);
+}
+
+/* Common Empty State */
+.empty-state-common {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.empty-state-common i,
+.empty-state-common svg {
+    font-size: 4rem;
+    color: #0077B6;
+    opacity: 0.5;
+    margin-bottom: 1rem;
+}
+
+.empty-state-common h3 {
+    margin: 1rem 0;
+    color: #2A3D53;
+    font-size: 1.5rem;
+}
+
+.empty-state-common p {
+    color: #6c757d;
+    margin-bottom: 1.5rem;
+}
+
+/* Common Quick Action Buttons */
+.quick-action-btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    letter-spacing: 0.2px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.quick-action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Common Filter Section */
+.filters-section-common {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.filters-header-common {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.filters-header-common h5 {
+    margin: 0;
+    color: #2A3D53;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.filters-row-common {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.filter-group-common {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.filter-group-common label {
+    font-weight: 600;
+    color: #2A3D53;
+    font-size: 0.9rem;
+}
+
+.filter-group-common select,
+.filter-group-common input {
+    padding: 0.75rem;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 10px;
+    background-color: #fafafa;
+    color: #2A3D53;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.filter-group-common select:focus,
+.filter-group-common input:focus {
+    outline: none;
+    border-color: #0077B6;
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.1);
+}
+

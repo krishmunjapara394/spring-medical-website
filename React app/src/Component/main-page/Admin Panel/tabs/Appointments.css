@@ -1,0 +1,363 @@
+/* Appointments Component Styles */
+
+.appointments {
+    width: 100%;
+}
+
+/* Statistics Grid Alignment */
+.appointments-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 992px) {
+    .appointments-stats-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .appointments-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .appointments-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Table Alignment Fixes */
+.appointments .admin-table th,
+.appointments .admin-table td {
+    vertical-align: middle;
+}
+
+.appointments .admin-table th.text-center,
+.appointments .admin-table td.text-center {
+    text-align: center;
+}
+
+.appointments .admin-table th.text-start,
+.appointments .admin-table td.text-start {
+    text-align: left;
+}
+
+.appointment-reason {
+    max-width: 150px;
+    display: inline-block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Actions Column */
+.appointment-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.appointments .btn-admin.btn-sm {
+    padding: 0.5rem;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.appointments .btn-admin.btn-sm:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Status Distribution Styles */
+.status-distribution {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 0.5rem 0;
+}
+
+.status-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.status-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.status-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    letter-spacing: 0.3px;
+}
+
+.status-badge.status-pending {
+    background-color: rgba(255, 193, 7, 0.15);
+    color: #d39e00;
+}
+
+.status-badge.status-confirmed {
+    background-color: rgba(40, 167, 69, 0.15);
+    color: #28a745;
+}
+
+.status-badge.status-completed {
+    background-color: rgba(0, 119, 182, 0.15);
+    color: #0077B6;
+}
+
+.status-badge.status-cancelled {
+    background-color: rgba(220, 53, 69, 0.15);
+    color: #dc3545;
+}
+
+.status-count {
+    font-weight: 600;
+    color: #2A3D53;
+    font-size: 1rem;
+    min-width: 30px;
+    text-align: right;
+}
+
+.status-bar {
+    width: 100%;
+    height: 8px;
+    background-color: #f0f0f0;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+
+.status-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.status-fill.pending {
+    background: linear-gradient(90deg, #ffc107 0%, #ff9800 100%);
+}
+
+.status-fill.confirmed {
+    background: linear-gradient(90deg, #28a745 0%, #20c997 100%);
+}
+
+.status-fill.completed {
+    background: linear-gradient(90deg, #0077B6 0%, #00B4D8 100%);
+}
+
+.status-fill.cancelled {
+    background: linear-gradient(90deg, #dc3545 0%, #c82333 100%);
+}
+
+/* Recent Activity Styles */
+.recent-activity {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0.5rem 0;
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.activity-item:hover {
+    background: linear-gradient(135deg, rgba(0, 119, 182, 0.03) 0%, rgba(0, 180, 216, 0.03) 100%);
+    border-color: rgba(0, 119, 182, 0.2);
+    transform: translateX(4px);
+}
+
+.activity-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0077B6 0%, #00B4D8 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.activity-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.activity-text {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #2A3D53;
+    line-height: 1.5;
+}
+
+.activity-text strong {
+    color: #0077B6;
+    font-weight: 600;
+}
+
+.activity-time {
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+.activity-status {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+/* Empty State Alignment */
+.appointments .empty-state-common {
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.appointments .loading-spinner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4rem 2rem;
+    min-height: 300px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+    .status-info {
+        flex-wrap: wrap;
+    }
+    
+    .status-count {
+        margin-left: auto;
+    }
+    
+    .activity-item {
+        flex-wrap: wrap;
+    }
+    
+    .activity-status {
+        width: 100%;
+        justify-content: flex-start;
+        margin-top: 0.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .appointments .admin-table {
+        font-size: 0.875rem;
+    }
+    
+    .appointments .admin-table th,
+    .appointments .admin-table td {
+        padding: 0.75rem 0.5rem;
+    }
+    
+    .appointment-reason {
+        max-width: 100px;
+    }
+    
+    .activity-content {
+        min-width: 150px;
+    }
+}
+
+@media (max-width: 576px) {
+    .appointments .admin-table th,
+    .appointments .admin-table td {
+        padding: 0.5rem 0.25rem;
+        font-size: 0.8rem;
+    }
+    
+    .appointments .btn-admin.btn-sm {
+        width: 32px;
+        height: 32px;
+        padding: 0.375rem;
+    }
+    
+    .activity-item {
+        padding: 0.75rem;
+    }
+    
+    .activity-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+    }
+    
+    .status-distribution {
+        gap: 1rem;
+    }
+    
+    .recent-activity {
+        gap: 0.75rem;
+    }
+}
+
+/* Table Responsive Wrapper */
+@media (max-width: 768px) {
+    .appointments .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .appointments .admin-table {
+        min-width: 800px;
+    }
+}
+
+/* Card Layout Fixes */
+.appointments .row {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.appointments .row > [class*="col-"] {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}
+
+@media (max-width: 768px) {
+    .appointments .row > [class*="col-"] {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+}
+
+/* Ensure proper spacing */
+.appointments .admin-card:last-child {
+    margin-bottom: 0;
+}
+
+
